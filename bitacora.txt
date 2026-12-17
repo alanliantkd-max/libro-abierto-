@@ -115,3 +115,140 @@ No requiere ordenar previamente los elementos.
 El algoritmo encontró el libro Delirio después de cuatro
 comparaciones y finalizó mediante un retorno temprano.
 
+## MiniReto 3: Buscar en orden — Búsqueda binaria
+
+### Objetivo
+
+Implementar los algoritmos de búsqueda binaria en sus versiones
+iterativa y recursiva sobre un catálogo ordenado por ISBN,
+y comparar su eficiencia con la búsqueda lineal.
+
+### Desarrollo
+
+Se agregaron cuatro funciones al archivo busqueda.js:
+
+- ordenarPorIsbn(): crea una copia del catálogo y la ordena por ISBN.
+- buscarPorIsbn(): realiza una búsqueda binaria iterativa.
+- buscarPorIsbnRecursivo(): realiza una búsqueda binaria recursiva.
+- buscarIsbnLineal(): realiza una búsqueda lineal por ISBN.
+
+Para ordenar el catálogo se utilizaron los métodos slice(),
+sort() y localeCompare(), conservando el arreglo original.
+
+Las funciones fueron exportadas mediante module.exports e
+importadas en muestras.js mediante require().
+
+Se creó una constante llamada ordenados, que almacena una
+copia del arreglo original ordenada por ISBN.
+
+### Búsqueda binaria iterativa
+
+Se implementó mediante un ciclo while, utilizando las
+variables inicio, fin y medio.
+
+En cada comparación se evalúa el ISBN del libro ubicado
+en el punto medio y se descarta aproximadamente la mitad
+del espacio de búsqueda.
+
+### Búsqueda binaria recursiva
+
+Se implementó mediante una función que se llama a sí misma,
+reduciendo el espacio de búsqueda en cada llamada hasta
+encontrar el libro o alcanzar el caso base.
+
+Ambas versiones devuelven el libro encontrado y la cantidad
+de comparaciones realizadas. Si el ISBN no existe, el
+resultado contiene null.
+
+### Comparación de algoritmos
+
+Se realizaron pruebas buscando el último ISBN de catálogos
+de 1.000, 10.000 y 1.000.000 de libros.
+
+| Libros | Lineal | Binaria iterativa | Binaria recursiva | Máximo teórico |
+|--------|--------|-------------------|-------------------|----------------|
+| 1000 | 1000 | 10 | 10 | 10 |
+| 10000 | 10000 | 14 | 14 | 14 |
+| 1000000 | 1000000 | 20 | 20 | 20 |
+
+El máximo teórico de comparaciones en un catálogo no vacío
+se calculó mediante la siguiente expresión:
+
+Math.floor(Math.log2(n)) + 1
+
+La búsqueda lineal tiene una complejidad temporal O(n)
+en el peor caso, mientras que la búsqueda binaria tiene
+una complejidad O(log n).
+
+Se comprobó que la búsqueda binaria necesita como máximo
+20 comparaciones para un catálogo de un millón de libros.
+
+La medición no incluye el costo de generar u ordenar
+el catálogo.
+
+### Traza de búsqueda de un ISBN existente
+
+Libro: Delirio
+ISBN: 9789587047462
+
+| Paso | Inicio | Fin | Medio | Resultado |
+|------|--------|-----|-------|-----------|
+| 1 | 0 | 7 | 3 | Buscar a la derecha |
+| 2 | 4 | 7 | 5 | Buscar a la izquierda |
+| 3 | 4 | 4 | 4 | Libro encontrado |
+
+Resultado: se encontró el libro después de tres comparaciones.
+
+### Traza de búsqueda de un ISBN inexistente
+
+ISBN: 9789587047463
+
+| Paso | Inicio | Fin | Medio | Resultado |
+|------|--------|-----|-------|-----------|
+| 1 | 0 | 7 | 3 | Buscar a la derecha |
+| 2 | 4 | 7 | 5 | Buscar a la izquierda |
+| 3 | 4 | 4 | 4 | Buscar a la derecha |
+
+Al finalizar, inicio tiene un valor de 5 y fin un valor de 4.
+
+Como inicio es mayor que fin, el algoritmo termina
+y devuelve null.
+
+Total: tres comparaciones.
+
+### Búsqueda binaria en un catálogo sin ordenar
+
+Se realizó una búsqueda del ISBN correspondiente al libro
+Rosario Tijeras en el catálogo original sin ordenar.
+
+El algoritmo devolvió null aunque el libro existía,
+porque descartó incorrectamente la mitad del arreglo
+donde se encontraba.
+
+Posteriormente, se realizó la misma búsqueda utilizando
+el catálogo ordenado y el libro fue encontrado correctamente.
+
+Esto demuestra que la búsqueda binaria requiere que los
+datos estén previamente ordenados.
+
+### Dificultades y soluciones
+
+Durante la ejecución del programa se presentó el error
+MODULE_NOT_FOUND, debido a que se estaba ejecutando
+muestra.js, pero el nombre real del archivo era muestras.js.
+
+Se solucionó verificando el nombre del archivo y
+corrigiendo el comando de ejecución:
+
+node src/muestras.js
+
+### Conclusión
+
+Se comprendió el funcionamiento de la búsqueda binaria,
+las diferencias entre iteración y recursividad y la
+importancia de ordenar los datos antes de realizar
+este tipo de búsqueda.
+
+También se reforzaron los conocimientos sobre complejidad
+algorítmica, importación y exportación de funciones,
+manejo de arreglos y depuración de errores.

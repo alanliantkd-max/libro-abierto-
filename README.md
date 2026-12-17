@@ -48,3 +48,48 @@ catálogos de diferentes tamaños.
 ```bash
 node src/probarBusqueda.js
 ```
+
+## MiniReto 3: Búsqueda binaria
+
+Se implementaron algoritmos de búsqueda binaria iterativa
+y recursiva para localizar libros mediante su ISBN.
+
+### Funcionalidades implementadas
+
+- Ordenamiento de una copia del catálogo por ISBN.
+- Búsqueda binaria iterativa.
+- Búsqueda binaria recursiva.
+- Búsqueda lineal por ISBN.
+- Conteo de comparaciones.
+- Comparación entre algoritmos.
+- Verificación de búsquedas en catálogos sin ordenar.
+
+### Archivos modificados
+
+- src/busqueda.js: contiene las funciones de ordenamiento,
+  búsqueda lineal y búsqueda binaria.
+
+- src/muestras.js: contiene el arreglo original de libros,
+  importa las funciones de búsqueda y ejecuta las pruebas.
+
+### Comparación de algoritmos
+
+| Cantidad de libros | Lineal | Iterativa | Recursiva |
+|--------------------|--------|-----------|-----------|
+| 1000 | 1000 | 10 | 10 |
+| 10000 | 10000 | 14 | 14 |
+| 1000000 | 1000000 | 20 | 20 |
+
+### Complejidad algorítmica
+
+- Búsqueda lineal: O(n) en el peor caso.
+- Búsqueda binaria: O(log n) en el peor caso.
+
+### Ejecución
+
+Para ejecutar las pruebas del MiniReto 3:
+
+```bash
+node src/muestras.js
+```
+
