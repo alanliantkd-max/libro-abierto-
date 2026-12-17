@@ -252,3 +252,96 @@ este tipo de búsqueda.
 También se reforzaron los conocimientos sobre complejidad
 algorítmica, importación y exportación de funciones,
 manejo de arreglos y depuración de errores.
+
+## MiniReto 4: Libro Abierto v0.1 — El buscador
+
+### Objetivo
+
+Integrar los algoritmos de búsqueda lineal y binaria en
+un buscador que seleccione automáticamente el algoritmo
+adecuado según el tipo de consulta.
+
+### Desarrollo
+
+Se creó el archivo catalogo.js, encargado de importar
+el generador de libros y las funciones de búsqueda.
+
+Se modificó generarCatalogo() para recibir un parámetro
+opcional llamado copias, que permite crear registros con
+ISBN repetidos sin modificar el funcionamiento original
+del generador.
+
+Se generó un catálogo de 10.000 registros, incluyendo
+tres copias adicionales del primer libro.
+
+En busqueda.js se implementaron tres funciones nuevas:
+
+- buscarTodosPorTitulo(): encuentra todos los libros
+  que coincidan exactamente con un título.
+- primeraPosicionIsbn(): utiliza búsqueda binaria para
+  encontrar la primera posición de un ISBN.
+- buscarCopiasIsbn(): localiza la primera coincidencia
+  y recorre los siguientes elementos para obtener
+  todas las copias.
+
+### Primera ocurrencia
+
+La búsqueda binaria tradicional puede devolver cualquiera
+de las copias de un ISBN repetido.
+
+Para encontrar la primera posición, el algoritmo guarda
+la posición encontrada y continúa buscando hacia la
+izquierda hasta finalizar.
+
+Después de encontrar la primera posición, se realiza
+un recorrido hacia la derecha hasta encontrar un ISBN
+diferente.
+
+### Tabla de decisión
+
+| Consulta | ¿Está ordenado por ese campo? | Algoritmo | Complejidad |
+|----------|-------------------------------|-----------|-------------|
+| Título | No | Lineal | O(n) |
+| Autor | No | Lineal | O(n) |
+| Palabra | No | Lineal | O(n) |
+| ISBN individual | Sí | Binaria | O(log n) |
+| Copias de ISBN | Sí | Binaria y recorrido | O(log n + k) |
+
+Donde n representa la cantidad total de registros y k
+representa la cantidad de copias encontradas.
+
+Se utiliza búsqueda lineal para los campos que no están
+ordenados y búsqueda binaria para el ISBN, porque el
+catálogo dispone de una copia ordenada por ese campo.
+
+### Integración del buscador
+
+Se creó la función consultar(), que recibe el tipo de
+consulta y el valor buscado.
+
+Esta función selecciona el algoritmo correspondiente
+y devuelve los resultados y la cantidad de comparaciones.
+
+También se creó mostrarReporte(), que presenta los
+resultados de las consultas en la terminal.
+
+### Pruebas
+
+Se comprobó que la búsqueda binaria tradicional encuentra
+una de las copias de un ISBN repetido.
+
+La función primeraPosicionIsbn() encontró correctamente
+la primera posición, y buscarCopiasIsbn() recuperó las
+cuatro copias registradas.
+
+También se realizó una búsqueda de un ISBN inexistente,
+obteniendo un arreglo vacío como resultado.
+
+### Conclusión
+
+Se logró integrar los algoritmos desarrollados en los
+retos anteriores en un único buscador.
+
+Se comprendió la importancia de seleccionar el algoritmo
+según la organización de los datos y de adaptar la
+búsqueda binaria para encontrar elementos repetidos.

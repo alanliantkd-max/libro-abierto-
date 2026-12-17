@@ -93,3 +93,36 @@ Para ejecutar las pruebas del MiniReto 3:
 node src/muestras.js
 ```
 
+## MiniReto 4: Libro Abierto v0.1 — El buscador
+
+Se integraron los algoritmos de búsqueda lineal y binaria
+en un buscador que selecciona automáticamente el algoritmo
+adecuado según el tipo de consulta.
+
+### Funcionalidades
+
+- Búsqueda por título.
+- Búsqueda por autor.
+- Búsqueda por palabra.
+- Búsqueda por ISBN.
+- Búsqueda de todas las copias de un ISBN repetido.
+- Generación opcional de ISBN repetidos.
+- Reporte de resultados y comparaciones.
+
+### Archivos
+
+- src/generador.js: generación de catálogos con la
+  opción de incluir copias repetidas.
+- src/busqueda.js: algoritmos de búsqueda lineal,
+  binaria y de primera ocurrencia.
+- src/catalogo.js: integración y ejecución del buscador.
+
+### Ejecución
+
+```bash
+node src/catalogo.js
+```
+
+### Versión
+
+Libro Abierto v0.1.

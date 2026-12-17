@@ -9,7 +9,7 @@ function elegirAleatorio(lista) {
     return lista[posicion];
 }
 
-function generarCatalogo(n) {
+function generarCatalogo(n, copias = 0) {
     const catalogo = [];
 
     for (let i = 0; i < n; i++) {
@@ -23,6 +23,21 @@ function generarCatalogo(n) {
 
         catalogo.push(libro);
     }
+
+    if (!Number.isInteger(copias) || copias < 0 || (copias > 0 && copias >= n)) {
+    throw new Error("Cantidad de copias inválida");
+}
+
+if (copias > 0) {
+    catalogo[0].sede = "Sede 1";
+}
+
+for (let i = 0; i < copias; i++) {
+    catalogo[n - 1 - i] = {
+        ...catalogo[0],
+        sede: "Sede " + (i + 2)
+    };
+}
 
     return catalogo;
 }
