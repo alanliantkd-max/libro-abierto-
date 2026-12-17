@@ -1,0 +1,117 @@
+# Bitácora: Estantería digital
+
+## Modelo de datos
+
+Cada libro está representado mediante un objeto con las
+propiedades isbn, titulo, autor, anio y prestamos.
+Los libros están almacenados en un arreglo.
+
+El ISBN se almacena como string porque es un identificador
+y no una cantidad matemática. Esto permite conservar su
+formato, longitud y posibles ceros iniciales.
+
+Los códigos del generador son identificadores ficticios
+para pruebas, no ISBN comerciales validados.
+
+## Generación del catálogo
+
+La función generarCatalogo(n) crea un arreglo de n objetos.
+
+Utiliza Math.random() para elegir las palabras del título
+y del autor, el año y la cantidad de préstamos.
+
+El ISBN se construye utilizando un contador y el método
+padStart(), lo que evita repeticiones dentro del catálogo.
+
+## Verificación
+
+Se ejecutó el generador con 10.000 libros.
+
+Los ISBN se almacenaron en un Set, que solo conserva
+valores únicos.
+
+Se comprobó que su tamaño era 10.000, igual a la longitud
+del catálogo, y que todos los ISBN tenían 13 caracteres.
+
+## Consultas de la red
+
+- Por título: puede devolver varios libros o ninguno.
+- Por autor: puede devolver varios libros o ninguno.
+- Por ISBN: puede devolver un libro o ninguno porque
+  es único dentro del catálogo.
+
+Las búsquedas todavía no están implementadas, ya que
+corresponden al siguiente reto.
+
+## MiniReto 2: búsqueda lineal
+
+### Implementación
+
+La búsqueda lineal consiste en recorrer los elementos
+de un arreglo uno por uno hasta encontrar una coincidencia.
+
+Se implementaron tres funciones:
+
+- buscarPorTitulo
+- buscarPorAutor
+- buscarPorPalabra
+
+Se utilizó la normalización de textos para evitar problemas
+al comparar mayúsculas, minúsculas y espacios sobrantes.
+
+### Búsqueda por título
+
+La función devuelve el primer libro encontrado y la
+cantidad de comparaciones realizadas.
+
+Se utiliza retorno temprano para detener el ciclo cuando
+se encuentra una coincidencia.
+
+Si el libro no existe, el resultado contiene null.
+
+### Búsqueda por autor y palabra
+
+Estas funciones deben recorrer completamente el catálogo,
+porque pueden existir varios libros que coincidan con
+la búsqueda.
+
+### Tabla de comparaciones
+
+Para evitar coincidencias anticipadas por títulos repetidos,
+se agregó el ISBN a los títulos únicamente en los catálogos
+generados para las pruebas.
+
+| Libros | Primero | Último | Medio | No existe |
+|--------|---------|--------|-------|-----------|
+| 100    | 1       | 100    | 51    | 100       |
+| 1000   | 1       | 1000   | 501   | 1000      |
+| 10000  | 1       | 10000  | 5001  | 10000     |
+
+### Complejidad temporal
+
+- Mejor caso O(1): el libro está en la primera posición.
+- Peor caso O(n): el libro está al final o no existe.
+- Caso promedio O(n): se recorre aproximadamente la mitad
+  del arreglo, suponiendo títulos únicos y posiciones
+  igualmente probables.
+
+### ¿Cuándo utilizar la búsqueda lineal?
+
+La búsqueda lineal es la opción directa cuando los datos
+no están ordenados y no contamos con un índice que permita
+localizar los elementos de otra manera.
+
+No requiere ordenar previamente los elementos.
+
+### Traza de búsqueda: Delirio
+
+| Comparación | Título | Coincidencia |
+|-------------|--------|--------------|
+| 1 | Cien años de soledad | No |
+| 2 | La vorágine | No |
+| 3 | El olvido que seremos | No |
+| 4 | Delirio | Sí |
+
+El algoritmo encontró el libro Delirio después de cuatro
+comparaciones y finalizó mediante un retorno temprano.
+
